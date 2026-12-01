@@ -60,12 +60,12 @@ export function MFASetupModal({ open, onClose }: MFASetupModalProps) {
       <div className="card w-full max-w-md p-6">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-300">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/10 text-accent-300">
               <KeyRound className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-white">Autenticación multifactor</h2>
-              <p className="text-xs text-slate-500">TOTP · compatible con Authenticator</p>
+              <h2 className="font-display text-xl font-medium text-slate-100">Verificación en dos pasos</h2>
+              <p className="mt-0.5 text-xs text-slate-500">Compatible con Google Authenticator, 1Password y similares</p>
             </div>
           </div>
           <button className="btn-secondary h-8 w-8 !px-0" onClick={onClose} aria-label="Cerrar">
@@ -73,20 +73,20 @@ export function MFASetupModal({ open, onClose }: MFASetupModalProps) {
           </button>
         </div>
 
-        {loading && <p className="mt-6 text-center text-sm text-slate-400">Generando secreto...</p>}
+        {loading && <p className="mt-6 text-center text-sm text-slate-400">Preparando la configuración...</p>}
 
         {setup && (
           <form onSubmit={enable} className="mt-6 space-y-4">
             <div className="flex justify-center">
               <img src={setup.qr_code} alt="Código QR de configuración TOTP" className="h-44 w-44 rounded-xl bg-white p-2" />
             </div>
-            <div className="rounded-xl border border-white/10 bg-cyber-950/70 p-3">
+            <div className="rounded-xl border border-white/10 bg-ink-950/70 p-3">
               <p className="label">Secreto manual</p>
-              <p className="break-all font-mono text-xs text-cyan-300">{setup.secret}</p>
+              <p className="break-all font-mono text-xs text-accent-300">{setup.secret}</p>
             </div>
             <p className="text-xs leading-relaxed text-slate-400">{setup.instructions}</p>
             <div>
-              <label className="label" htmlFor="mfa-code">Código de 6 dígitos</label>
+              <label className="label" htmlFor="mfa-code">Código de verificación</label>
               <input
                 id="mfa-code"
                 className="input text-center font-mono tracking-[0.4em]"
@@ -99,8 +99,8 @@ export function MFASetupModal({ open, onClose }: MFASetupModalProps) {
                 required
               />
             </div>
-            {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300">{error}</p>}
-            {message && <p className="rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">{message}</p>}
+            {error && <p className="rounded-lg bg-critical-500/10 px-3 py-2 text-xs text-critical-300">{error}</p>}
+            {message && <p className="rounded-lg bg-sage-500/10 px-3 py-2 text-xs text-sage-300">{message}</p>}
             <button type="submit" className="btn-primary w-full" disabled={loading || code.length !== 6}>
               {loading ? 'Verificando...' : 'Activar MFA'}
             </button>

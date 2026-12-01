@@ -6,26 +6,34 @@ interface StatCardProps {
   subtitle: string
   icon: LucideIcon
   accent?: 'cyan' | 'rose' | 'emerald' | 'amber'
+  featured?: boolean
 }
 
-const accents = {
-  cyan: 'text-cyan-300 bg-cyan-500/10 border-cyan-400/20',
-  rose: 'text-rose-300 bg-rose-500/10 border-rose-400/20',
-  emerald: 'text-emerald-300 bg-emerald-500/10 border-emerald-400/20',
-  amber: 'text-amber-300 bg-amber-500/10 border-amber-400/20',
+const dots = {
+  cyan: 'bg-accent-400',
+  rose: 'bg-critical-400',
+  emerald: 'bg-sage-400',
+  amber: 'bg-warm-400',
 }
 
-export function StatCard({ title, value, subtitle, icon: Icon, accent = 'cyan' }: StatCardProps) {
+export function StatCard({ title, value, subtitle, icon: Icon, accent = 'cyan', featured = false }: StatCardProps) {
   return (
-    <div className="card card-hover flex items-start justify-between gap-4 p-5">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{title}</p>
-        <p className="mt-2 text-2xl font-bold text-white">{value}</p>
-        <p className="mt-1 text-xs text-slate-500">{subtitle}</p>
+    <div
+      className={`px-5 py-4 lg:first:pl-6 lg:last:pr-6 ${
+        featured ? 'bg-warm-500/[0.04]' : ''
+      } border-b border-white/10 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-xs text-slate-400">
+          <span className={`h-1.5 w-1.5 rounded-full ${dots[accent]}`} />
+          {title}
+        </p>
+        <Icon className="h-3.5 w-3.5 shrink-0 text-slate-600" />
       </div>
-      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${accents[accent]}`}>
-        <Icon className="h-5 w-5" />
-      </div>
+      <p className={`mt-2 font-display tracking-tight text-slate-100 ${featured ? 'text-4xl' : 'text-3xl'}`}>
+        {value}
+      </p>
+      <p className="mt-1 text-[11px] text-slate-500">{subtitle}</p>
     </div>
   )
 }

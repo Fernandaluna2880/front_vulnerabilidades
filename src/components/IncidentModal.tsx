@@ -59,8 +59,8 @@ export function IncidentModal({ open, assets, onClose, onCreated }: IncidentModa
       <form onSubmit={submit} className="card w-full max-w-lg p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-white">Nuevo incidente</h2>
-            <p className="text-xs text-slate-500">Registro y escalado dentro del ciclo de respuesta</p>
+            <h2 className="font-display text-xl font-medium text-slate-100">Nuevo incidente</h2>
+            <p className="mt-1 text-xs text-slate-500">Cuéntanos qué pasó y qué tanto afecta.</p>
           </div>
           <button type="button" className="btn-secondary h-8 w-8 !px-0" onClick={onClose} aria-label="Cerrar">
             <X className="h-4 w-4" />
@@ -75,7 +75,7 @@ export function IncidentModal({ open, assets, onClose, onCreated }: IncidentModa
               className="input"
               value={form.title}
               onChange={(event) => setForm({ ...form, title: event.target.value })}
-              placeholder="Ej. Credencial comprometida en dominio corporativo"
+              placeholder="Ej. Credencial expuesta en un dominio corporativo"
               required
               minLength={5}
             />
@@ -87,7 +87,7 @@ export function IncidentModal({ open, assets, onClose, onCreated }: IncidentModa
               className="input min-h-24 resize-y"
               value={form.description}
               onChange={(event) => setForm({ ...form, description: event.target.value })}
-              placeholder="Describe el alcance, evidencia y impacto preliminar"
+              placeholder="¿Qué ocurrió, cómo lo detectaste y qué podría afectar?"
               required
               minLength={10}
             />
@@ -124,7 +124,7 @@ export function IncidentModal({ open, assets, onClose, onCreated }: IncidentModa
               </select>
             </div>
           </div>
-          {error && <p className="rounded-lg bg-rose-500/10 px-3 py-2 text-xs text-rose-300">{error}</p>}
+          {error && <p className="rounded-lg bg-critical-500/10 px-3 py-2 text-xs text-critical-300">{error}</p>}
         </div>
 
         <div className="mt-6 flex justify-end gap-2">
