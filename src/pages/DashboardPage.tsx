@@ -20,7 +20,7 @@ import { RiskGauge } from '../components/RiskGauge'
 import { SeverityBadge } from '../components/SeverityBadge'
 import { StatCard } from '../components/StatCard'
 import { useAuth } from '../context/AuthContext'
-import { statusLabel } from '../lib/labels'
+import { providerLabel, statusLabel } from '../lib/labels'
 import type { DashboardMetrics } from '../types'
 
 const chartColors = ['#5C88B5', '#639C7B', '#D99A45', '#2F9E8F', '#CC6262']
@@ -191,7 +191,7 @@ export function DashboardPage() {
                 <div className="flex items-center justify-between text-xs">
                   <span className="flex items-center gap-2 text-slate-300">
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: chartColors[index % chartColors.length] }} />
-                    {entry.name}
+                    {providerLabel(entry.name)}
                   </span>
                   <span className="font-medium text-slate-200">{entry.value.toFixed(0)}</span>
                 </div>

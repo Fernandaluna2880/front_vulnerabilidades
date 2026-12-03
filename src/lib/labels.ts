@@ -15,7 +15,18 @@ const statusLabels: Record<string, string> = {
   completed: 'Completado',
   failed: 'Fallido',
   sandbox: 'Simulación',
+  'sandbox-fallback': 'Respaldo simulado',
+  seed: 'Demostración',
   live: 'Datos reales',
+}
+
+const providerLabels: Record<string, string> = {
+  leakcheck: 'LeakCheck',
+  hibp: 'LeakCheck (legado)',
+  shodan: 'Shodan',
+  virustotal: 'VirusTotal',
+  all: 'Todas las fuentes',
+  'Sin datos': 'Sin datos',
 }
 
 const roleLabels: Record<Role, string> = {
@@ -47,3 +58,4 @@ const actionLabels: Record<string, string> = {
 export const statusLabel = (value: string): string => statusLabels[value] ?? value
 export const roleLabel = (value: Role): string => roleLabels[value] ?? value
 export const actionLabel = (value: string): string => actionLabels[value] ?? value
+export const providerLabel = (value: string): string => providerLabels[value] ?? value
