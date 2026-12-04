@@ -33,7 +33,7 @@ nginx del frontend ──(HTTP interno)──▶ API Go (back_vulnerabilidades)
                           ┌──────────────┼──────────────┐
                           ▼              ▼              ▼
                       PostgreSQL      Redis        Workers de análisis
-                    (datos, auditoría) (sesiones,  (HIBP, Shodan,
+                    (datos, auditoría) (sesiones,  (LeakCheck, Shodan,
                                         rate limit) VirusTotal / sandbox)
 ```
 
@@ -101,7 +101,7 @@ El frontend oculta acciones según el rol, pero **la autoridad real está en el 
 **Para qué sirve:** consultar indicadores de riesgo y lanzar análisis en segundo plano.
 
 **Dos acciones diferenciadas:**
-- **Consultar ahora:** respuesta inmediata de una o varias fuentes (Have I Been Pwned, Shodan, VirusTotal).
+- **Consultar ahora:** respuesta inmediata de una o varias fuentes (LeakCheck, Shodan, VirusTotal).
 - **Analizar:** encola un trabajo; el backend lo procesa con workers y la tabla se actualiza sola cada 15 segundos.
 
 **Resultados:** puntuación de riesgo, severidad, indicadores y hallazgos concretos (por ejemplo, un CVE).
@@ -240,7 +240,7 @@ Comandos útiles: `npm run typecheck`, `npm run build`, `npm run preview`.
 >
 > El flujo empieza con un login seguro: JWT de corta duración, refresco rotatorio en cookie y MFA opcional. Según el rol —administrador, analista o lector— el usuario ve más o menos acciones, y el backend valida cada permiso.
 >
-> Desde el resumen se ve la postura de seguridad: riesgo, incidentes abiertos y tiempos de respuesta. En el escáner se consultan dominios o correos contra Have I Been Pwned, Shodan y VirusTotal, o se lanzan análisis en segundo plano. Los activos se guardan cifrados y los incidentes llevan una bitácora completa.
+> Desde el resumen se ve la postura de seguridad: riesgo, incidentes abiertos y tiempos de respuesta. En el escáner se consultan dominios o correos contra LeakCheck, Shodan y VirusTotal, o se lanzan análisis en segundo plano. Los activos se guardan cifrados y los incidentes llevan una bitácora completa.
 >
 > Mientras el analista trabaja, las alertas llegan en tiempo real por SSE a la campana. Todo queda auditado. Es, en resumen, una herramienta para pasar de señales dispersas a decisiones claras y trazables.»
 

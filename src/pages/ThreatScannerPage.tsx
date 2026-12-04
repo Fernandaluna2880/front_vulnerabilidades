@@ -106,7 +106,7 @@ function providerDisplayName(provider: string): string {
 }
 
 function isLeakCheck(provider: string): boolean {
-  return provider === 'leakcheck' || provider === 'hibp'
+  return provider === 'leakcheck'
 }
 
 function leakSources(raw: Record<string, unknown>): { name: string; date?: string }[] {
@@ -146,7 +146,7 @@ function formatDate(value: string): string {
 }
 
 export function ThreatScannerPage() {
-  const [target, setTarget] = useState('soc@cyberpulse.local')
+  const [target, setTarget] = useState('')
   const [provider, setProvider] = useState<ProviderId>('all')
   const [results, setResults] = useState<ProviderResult[]>([])
   const [scans, setScans] = useState<Scan[]>([])

@@ -22,7 +22,6 @@ const statusLabels: Record<string, string> = {
 
 const providerLabels: Record<string, string> = {
   leakcheck: 'LeakCheck',
-  hibp: 'LeakCheck (legado)',
   shodan: 'Shodan',
   virustotal: 'VirusTotal',
   all: 'Todas las fuentes',
